@@ -1,0 +1,1 @@
+# PyShop_project_django
