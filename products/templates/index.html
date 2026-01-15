@@ -1,6 +1,24 @@
-<h1>Products</h1>
-<ul>
-    {% for product in products %}
-    <li>{{ product.name }} </li>
-    {% endfor%}
-</ul>
+
+    <!-- THIS TAG HELPS TO EXTEND TO THE BASE HTML -->
+{% extends 'base.html' %} <!-- SO WHEN DJANGO RENDERS THIS PAGE  WE ARE GETTING THE BOOSTRAP FROM base.html THEN FILL THE CONTENT BLOCK in base.html with the information we have provided below-->
+
+
+{% block content%}
+
+    <h1>Products</h1>
+    <div class="row">
+        {% for product in products %}
+        <div class="col">
+            <div class="card" style="width: 18rem;">
+                <img src="{{product.image_url}}" class="card-img-top" alt="...">
+                <div class="card-body">
+                  <h5 class="card-title">{{product.name}}</h5>
+                  <p class="card-text">${{product.price}}</p>
+                  <a href="#" class="btn btn-primary">Add to Cart</a>
+                </div>
+              </div>
+        </div>
+        {% endfor%}
+    </div>
+      
+{% endblock %}
